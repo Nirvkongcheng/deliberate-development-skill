@@ -32,10 +32,20 @@ def validate(skill_dir: Path) -> list[str]:
         errors.append("SKILL.md must start with YAML frontmatter")
     else:
         metadata = frontmatter.group(1)
-        if not re.search(r"(?m)^name: deliberate-development$", metadata):
-            errors.append("SKILL.md must declare name: deliberate-development")
-        if not re.search(r"(?m)^description: .{20,}$", metadata):
-            errors.append("SKILL.md needs a useful description")
+        name_match = re.search(r"(?m)^name: ([a-z0-9-]+)$", metadata)
+        if not name_match:
+            errors.append("SKILL.md needs a lowercase hyphenated name")
+        else:
+            name = name_match.group(1)
+            if name != skill_dir.name:
+                errors.append("SKILL.md name must match the skill directory")
+            if len(name) > 64 or name.startswith("-") or name.endswith("-") or "--" in name:
+                errors.append("SKILL.md name violates Agent Skills naming rules")
+        description_match = re.search(r"(?m)^description: (.+)$", metadata)
+        if not description_match or len(description_match.group(1)) > 1024:
+            errors.append("SKILL.md needs a useful description no longer than 1024 characters")
+        if not re.search(r"(?m)^license: MIT$", metadata):
+            errors.append("SKILL.md must declare its bundled MIT license")
 
     for token in ("TODO", "[INSERT", "<your"):
         if token in skill_text:
@@ -48,16 +58,6 @@ def validate(skill_dir: Path) -> list[str]:
     for relative_path in linked_references:
         if not (skill_dir / relative_path).is_file():
             errors.append(f"Linked reference does not exist: {relative_path}")
-
-    ui_file = skill_dir / "agents" / "openai.yaml"
-    if not ui_file.is_file():
-        errors.append("Missing agents/openai.yaml")
-    else:
-        ui_text = ui_file.read_text(encoding="utf-8")
-        if 'display_name: "Deliberate Development"' not in ui_text:
-            errors.append("openai.yaml needs the expected display name")
-        if "$deliberate-development" not in ui_text:
-            errors.append("openai.yaml default prompt must name the skill")
 
     return errors
 

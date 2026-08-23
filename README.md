@@ -1,6 +1,6 @@
 # Deliberate Development Skill
 
-`deliberate-development` is a Codex skill for thoughtful software delivery. It helps an agent convert a request into a concise plan, use current evidence for decisions that can become stale, limit edits to the intended scope, diagnose bugs from evidence, and validate before handoff.
+`deliberate-development` is a vendor-neutral [Agent Skills](https://agentskills.io) package for thoughtful software delivery. It helps an agent convert a request into a concise plan, use current evidence for decisions that can become stale, limit edits to the intended scope, diagnose bugs from evidence, and validate before handoff.
 
 ## What it enforces
 
@@ -15,25 +15,21 @@ The skill does not grant web, repository, or deployment permissions. It uses tho
 
 ## Install
 
-Clone or copy this directory into your Codex skills directory as `deliberate-development`:
+Use the complete `deliberate-development` directory with any agent host that supports the Agent Skills format. Each host chooses its own skill-discovery location, so follow that host's installation instructions or load `SKILL.md` directly.
 
 ```text
-~/.codex/skills/deliberate-development/
+deliberate-development/
+├── SKILL.md
+├── references/
+└── scripts/
 ```
 
-Then invoke it explicitly:
-
-```text
-Use $deliberate-development to plan, research, implement, and verify this change.
-```
-
-Codex may also select the skill automatically for relevant software-delivery work.
+The package follows the open format: `SKILL.md` has required YAML frontmatter and Markdown instructions; references and scripts are optional, portable resources. See the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Structure
 
 ```text
-SKILL.md                                  Core instructions and routing
-agents/openai.yaml                        Codex UI metadata
+SKILL.md                                  Agent Skills metadata and routing
 references/planning-template.md           Compact development-brief template
 references/research-protocol.md           Current-evidence workflow
 references/debugging-and-verification.md  Bug-fix and validation workflow
@@ -49,7 +45,7 @@ Read the references only when the corresponding task needs them; `SKILL.md` dire
 After a user repeats a substantively similar instruction twice, the skill records the normalized preference in:
 
 ```text
-<workspace>/.codex/deliberate-development-preferences.md
+<workspace>/.deliberate-development-preferences.md
 ```
 
 The file is workspace-local, excludes secrets and one-off details, and can be overridden for a specific task or conversation by the user.
@@ -62,7 +58,7 @@ The included validator uses only Python's standard library:
 python scripts/validate_skill.py
 ```
 
-It checks required metadata, reference links, UI metadata, and common unfinished scaffolding. It does not evaluate the quality of an agent's judgment.
+It checks Agent Skills metadata conventions, reference links, and common unfinished scaffolding. It does not evaluate the quality of an agent's judgment.
 
 ## License
 

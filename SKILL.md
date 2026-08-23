@@ -1,8 +1,10 @@
 ---
 name: deliberate-development
 description: Plan, research, implement, debug, and verify software changes deliberately. Use for product or coding work that needs current technical choices, explicit tradeoffs, minimal-scope edits, and delivery-grade validation.
+license: MIT
 metadata:
-  short-description: Deliberate, research-backed software delivery
+  author: NirVkongcheng
+  version: "1.0.0"
 ---
 
 # Deliberate Development
@@ -27,7 +29,7 @@ Choose technology that is maintained, compatible, and proportionate, not merely 
 
 ## 3. Preserve preferences without creating noise
 
-Recognize substantively repeated user instructions, not merely identical wording. On the second confirmed occurrence, record the durable preference in `.codex/deliberate-development-preferences.md` at the workspace root. Create it if needed, use dated entries, and update rather than duplicate an existing preference. Follow [the preference-file format](references/preference-file-format.md).
+Recognize substantively repeated user instructions, not merely identical wording. On the second confirmed occurrence, record the durable preference in `.deliberate-development-preferences.md` at the workspace root. Create it if needed, use dated entries, and update rather than duplicate an existing preference. Follow [the preference-file format](references/preference-file-format.md).
 
 At the start of later work, read applicable active entries. A user statement such as "do not use that requirement in this task" is a scoped override: acknowledge it, do not apply it in that scope, and do not persist the override. Never persist secrets, personal data, or one-off task details. If the workspace cannot be written, retain the preference only in the current conversation and say so briefly.
 
