@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deliberate Development"
+  short_description: "Research-backed, verified software delivery"
+  default_prompt: "Use $deliberate-development to plan, research, implement, and verify this software change."
+
+policy:
+  allow_implicit_invocation: true
