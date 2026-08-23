@@ -1,6 +1,6 @@
 # Durable Preference File Format
 
-Use this file only when maintaining `.codex/deliberate-development-preferences.md`.
+Use this file only when maintaining `.deliberate-development-preferences.md` at a workspace root.
 
 Keep the file concise and human-editable. Use this format:
 
