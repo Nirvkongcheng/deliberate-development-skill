@@ -1,5 +1,7 @@
 # Deliberate Development Skill
 
+[简体中文](README.zh-CN.md)
+
 `deliberate-development` is a vendor-neutral [Agent Skills](https://agentskills.io) package for thoughtful software delivery. It helps an agent convert a request into a concise plan, use current evidence for decisions that can become stale, limit edits to the intended scope, diagnose bugs from evidence, and validate before handoff.
 
 ## What it enforces
